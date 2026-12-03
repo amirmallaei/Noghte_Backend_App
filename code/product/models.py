@@ -94,4 +94,4 @@ class ProductRating(models.Model):
     date_created = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"{self.rating} stars for {self.product.title_en}"
+        return f"{self.rating} stars for {self.product}"
