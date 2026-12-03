@@ -1,3 +1,6 @@
 django==5.2
 djangorestframework==3.18.0
 psycopg2==2.9.13
+markdown==3.11
+django-filter==26.2
+pillow==13.0.0
