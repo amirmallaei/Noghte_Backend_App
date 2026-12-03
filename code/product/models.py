@@ -5,19 +5,23 @@ import secrets
 # Create your models here.
 User = get_user_model()
 
+def generate_category_id():
+    return f"{secrets.randbelow(100_000_000):08d}"
+
+
 class Category(models.Model):
     """Category of Products"""
     id = models.CharField(
         primary_key=True,
         max_length=8,
-        default=lambda: f"{secrets.randbelow(100_000_000):08d}",
+        default=generate_category_id,
         editable=False
     )
     title_fa = models.CharField(max_length=150)
     title_en = models.CharField(max_length=150)
     image  = models.ImageField(upload_to="./static/category/")
     is_enable = models.BooleanField(default=True)
-    date_created = models.DateTimeField(auto_now=True, auto_now_add=True)
+    date_created = models.DateTimeField(auto_now_add=True)
     created_by = models.ForeignKey(User, on_delete=models.DO_NOTHING)
 
     def __str__(self):
@@ -40,7 +44,7 @@ class Product(models.Model):
     description = models.TextField(blank=True, null=True)
     count = models.IntegerField(default=0)
     is_enable = models.BooleanField(default=True)
-    date_created = models.DateTimeField(auto_now=True, auto_now_add=True)
+    date_created = models.DateTimeField( auto_now_add=True)
     created_by = models.ForeignKey(User, on_delete=models.DO_NOTHING)
 
     def __str__(self):
@@ -53,7 +57,7 @@ class ProductImage(models.Model):
     image = models.ImageField(upload_to="./static/products/", blank=True, null=True)
 
     is_enable = models.BooleanField(default=True)
-    date_created = models.DateTimeField(auto_now=True, auto_now_add=True)
+    date_created = models.DateTimeField(auto_now_add=True)
     created_by = models.ForeignKey(User, on_delete=models.DO_NOTHING)
 
     def __str__(self):
