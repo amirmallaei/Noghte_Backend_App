@@ -61,19 +61,33 @@ class ProductImage(models.Model):
 
 
 class ProductRating(models.Model):
+
     RATING_CHOICES = (
         (5, "Very Good"),
         (4, "Good"),
-        (3, "No Clue")
+        (3, "No Clue"),
         (2, "Not Bad"),
-        (1, "Bad")
+        (1, "Bad"),
     )
-    product = models.ForeignKey(Product, on_delete=models.CASCADE)
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
 
-    rating = models.Choices(RATING_CHOICES, default = 3)
+    product = models.ForeignKey(
+        Product,
+        on_delete=models.CASCADE,
+        related_name="ratings"
+    )
 
-    date_created = models.DateTimeField(auto_now=True, auto_now_add=True)
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="product_ratings"
+    )
+
+    rating = models.IntegerField(
+        choices=RATING_CHOICES,
+        default=3
+    )
+
+    date_created = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"{self.rating} for {self.product}"
+        return f"{self.rating} stars for {self.product.title_en}"
