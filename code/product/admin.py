@@ -15,16 +15,16 @@ from product.models import Category, Product, ProductImage, ProductRating
 class CategoryAdmin(admin.ModelAdmin):
 
     list_display = (
-        "id",
+
         "title_fa",
         "title_en",
-        "category_image",
+
         "is_enable",
         "date_created",
         "created_by",
     )
 
-    search_fields = ("title_fa", "title_en", "id")
+    search_fields = ("title_fa", "title_en")
     list_filter = ("is_enable", "date_created")
     readonly_fields = ("id", "date_created")
 
