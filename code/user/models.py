@@ -38,7 +38,7 @@ class User(AbstractBaseUser, PermissionsMixin):
         validators=[
             validators.RegexValidator(
                 regex=r"^989\d{9}$",
-                message="Enter a valid phone number."
+                message="Enter a valid phone number.eq 989....."
             )
         ],
         error_messages={

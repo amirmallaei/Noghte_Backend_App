@@ -1,20 +1,17 @@
+from rest_framework.generics import CreateAPIView
 from rest_framework.views import APIView
+
 from rest_framework.response import Response
 from rest_framework.permissions import AllowAny
-
-from django.contrib.auth import get_user_model
+from rest_framework.authtoken.models import Token
+from rest_framework import status
+from django.contrib.auth import get_user_model, authenticate
 
 from user.v1.serializers import UserSerializer
 
 User = get_user_model()
 
 
-class ObjectView(APIView):
+class CreateUserAPIView(CreateAPIView):
     permission_classes = [AllowAny]
     serializer_class = UserSerializer
-
-    def get(self, request):
-        users = User.objects.all()
-        serializer = self.serializer_class(users, many=True)
-
-        return Response(serializer.data)
