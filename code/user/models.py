@@ -12,6 +12,7 @@ class UserManager(BaseUserManager):
         
         extra_fields.setdefault("is_staff", False)
         extra_fields.setdefault("is_superuser", False)
+        extra_fields["is_active"] = False
         user = self.model(phone_number = phone_number, **extra_fields)
         user.set_password(password)
         user.save(using=self._db)
@@ -54,7 +55,6 @@ class User(AbstractBaseUser, PermissionsMixin):
     
     date_joined = models.DateTimeField(verbose_name=_("Date Joined"), 
                                        auto_created=True, null=True, blank=True)
-
 
     def __str__(self):
         return str(self.phone_number)
