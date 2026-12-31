@@ -62,3 +62,23 @@ class User(AbstractBaseUser, PermissionsMixin):
     USERNAME_FIELD = "phone_number"
 
     objects = UserManager()
+
+
+class UserProfile(models.Model):
+    GENDER_CHOICES = (
+        (1, "Male"),
+        (2, "Female"),
+        (3, "Prefer Not to Say"),
+    )
+    ROLE_CHOICES = (
+        (1, "User"),
+        (2, "Operator"),
+        (3, "Manager"),
+    )
+
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="profile")
+    role = models.PositiveSmallIntegerField(choices=ROLE_CHOICES, default=1)
+    avatar = models.ImageField(upload_to="images/avatars/", blank=True, null=True)
+    gender = models.PositiveSmallIntegerField(choices=GENDER_CHOICES, default=3)
+    birthday = models.DateField(blank=True, null=True)
+    city = models.CharField(max_length=100, blank=True, null=True)

@@ -77,6 +77,7 @@ REST_FRAMEWORK = {
     ],
     'DEFAULT_THROTTLE_RATES': {
         "login":"2/min",
+        "register":"10/hour",
     }
 }
 
