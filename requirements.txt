@@ -9,4 +9,4 @@ pillow==13.0.0
 redis==8.2
 djangorestframework-simplejwt
 djangorestframework-simplejwt[crypto]
-
+packaging
